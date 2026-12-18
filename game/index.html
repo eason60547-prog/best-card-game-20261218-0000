@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Lanes — a lane duel of fire, tide, thorn and star</title>
+<link rel="stylesheet" href="css/table.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">◆</span> EMBER LANES</div>
+    <div id="round-banner">Round 1</div>
+    <div class="top-actions">
+      <button id="btn-help" type="button" title="How to play (H)">? Rules</button>
+      <button id="btn-sound" type="button" title="Sound on/off (M)">♪ Sound</button>
+      <button id="btn-restart" type="button" title="Restart match (R)">↻ Restart</button>
+    </div>
+  </header>
+
+  <main id="table">
+    <section id="foe-row" class="duelist-row">
+      <div class="portrait foe-portrait" id="foe-portrait">
+        <div class="portrait-face" aria-hidden="true">♟</div>
+        <div class="portrait-name">Warden Vex</div>
+        <div class="life-badge" id="foe-life">♥ 20</div>
+        <div class="energy-pips" id="foe-energy" title="Warden Vex energy"></div>
+      </div>
+      <div id="foe-hand" class="hand foe-hand" aria-label="Opponent hand"></div>
+      <div class="deck-pile" id="foe-deck" title="Opponent deck">▦<span>25</span></div>
+    </section>
+
+    <section id="lanes" aria-label="Three lanes">
+      <div class="lane" data-lane="0">
+        <div class="lane-name">Ash Lane <kbd>Q</kbd></div>
+        <div class="slot foe-slot" data-side="foe" data-lane="0"></div>
+        <div class="lane-divider"><span>⚔</span></div>
+        <div class="slot hero-slot" data-side="hero" data-lane="0"></div>
+      </div>
+      <div class="lane" data-lane="1">
+        <div class="lane-name">Tide Lane <kbd>W</kbd></div>
+        <div class="slot foe-slot" data-side="foe" data-lane="1"></div>
+        <div class="lane-divider"><span>⚔</span></div>
+        <div class="slot hero-slot" data-side="hero" data-lane="1"></div>
+      </div>
+      <div class="lane" data-lane="2">
+        <div class="lane-name">Thorn Lane <kbd>E</kbd></div>
+        <div class="slot foe-slot" data-side="foe" data-lane="2"></div>
+        <div class="lane-divider"><span>⚔</span></div>
+        <div class="slot hero-slot" data-side="hero" data-lane="2"></div>
+      </div>
+      <aside id="log-panel">
+        <h2>Duel log</h2>
+        <ol id="log"></ol>
+      </aside>
+    </section>
+
+    <section id="hero-row" class="duelist-row">
+      <div class="portrait hero-portrait" id="hero-portrait">
+        <div class="portrait-face" aria-hidden="true">♞</div>
+        <div class="portrait-name">You, the Lantern</div>
+        <div class="life-badge" id="hero-life">♥ 20</div>
+        <div class="energy-pips" id="hero-energy" title="Your energy"></div>
+      </div>
+      <div id="hero-hand" class="hand hero-hand" aria-label="Your hand"></div>
+      <div class="hero-controls">
+        <div class="deck-pile" id="hero-deck" title="Your deck">▦<span>25</span></div>
+        <button id="btn-end" type="button">End turn ⏎</button>
+        <div id="hint">Pick a card, then a lane.</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-card"></div>
+  </div>
+  <div id="floaters" aria-hidden="true"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
